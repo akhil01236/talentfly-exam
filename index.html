@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Marketing Exam — TalentFly Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f4f5f7;--card:#ffffff;--card2:#eef0f4;--border:#dde0e8;
+  --accent:#C0154E;--accent2:#e9336f;
+  --green:#15a050;--yellow:#b8860b;--orange:#c05200;--red:#cc1a30;
+  --text:#1a1a2e;--text2:#5a5a7a;
+}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ===== WELCOME ===== */
+#sw{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+.wcard{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:48px;max-width:580px;width:100%;text-align:center}
+.abadge{display:inline-block;background:rgba(192,21,78,.12);color:var(--accent2);padding:5px 16px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px}
+.tf-logo{display:flex;align-items:center;gap:14px;margin-bottom:28px;padding:14px 18px;background:linear-gradient(135deg,rgba(192,21,78,.18),rgba(192,21,78,.08));border:1px solid rgba(192,21,78,.35);border-radius:14px}
+.tf-info{text-align:left}
+.tf-name{font-size:19px;font-weight:900;color:#1a1a2e;letter-spacing:.04em;line-height:1}
+.tf-tagline{font-size:9px;color:rgba(26,26,46,.5);text-transform:uppercase;letter-spacing:.13em;margin-top:3px}
+h1{font-size:30px;font-weight:900;line-height:1.2;margin-bottom:8px}
+.wsub{color:var(--text2);font-size:14px;margin-bottom:32px}
+.srow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
+.sbox{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px 10px}
+.snum{font-size:26px;font-weight:900;color:var(--accent2)}
+.slbl{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.rlist{text-align:left;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin-bottom:24px;list-style:none}
+.rlist li{padding:3px 0 3px 20px;font-size:13px;color:var(--text2);position:relative}
+.rlist li::before{content:'→';position:absolute;left:0;color:var(--accent)}
+.ninput{margin-bottom:20px}
+.ninput label{display:block;text-align:left;font-size:11px;font-weight:700;color:var(--text2);margin-bottom:7px;text-transform:uppercase;letter-spacing:.07em}
+.ninput input{width:100%;background:var(--card2);border:2px solid var(--border);color:var(--text);font-size:16px;font-family:inherit;padding:13px 16px;border-radius:12px;outline:none;transition:border-color .2s}
+.ninput input:focus{border-color:var(--accent)}
+.btn-p{display:block;width:100%;background:var(--accent);color:#fff;border:none;padding:16px;border-radius:12px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .2s;letter-spacing:.02em}
+.btn-p:hover{background:var(--accent2);transform:translateY(-1px)}
+
+/* ===== EXAM ===== */
+#se{display:none;min-height:100vh;padding-bottom:40px}
+.ehdr{position:sticky;top:0;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;z-index:100;box-shadow:0 1px 6px rgba(0,0,0,.07)}
+.ename{font-size:12px;font-weight:700;color:var(--accent2)}
+.eprog{font-size:11px;color:var(--text2)}
+.timer{text-align:center}
+.td{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--green);transition:color .3s}
+.td.warn{color:var(--yellow)}
+.td.danger{color:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.tlbl{font-size:9px;color:var(--text2);text-transform:uppercase;letter-spacing:.07em}
+.bbadges{display:flex;gap:8px}
+.bb{background:var(--card2);border:1px solid var(--border);padding:5px 11px;border-radius:8px;font-size:11px;color:var(--text2)}
+.bb span{color:var(--text);font-weight:700}
+.pbar{height:3px;background:var(--border)}
+.pbarf{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.qa{max-width:760px;margin:0 auto;padding:32px 24px}
+.secbadge{display:inline-block;background:rgba(192,21,78,.12);color:var(--accent2);padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;margin-bottom:18px}
+.qnum{font-size:12px;color:var(--text2);margin-bottom:8px;font-weight:500}
+.qtext{font-size:19px;font-weight:700;line-height:1.45;margin-bottom:26px}
+.olist{display:flex;flex-direction:column;gap:9px;margin-bottom:32px}
+.oi{display:flex;align-items:flex-start;gap:13px;background:var(--card);border:2px solid var(--border);border-radius:14px;padding:15px 18px;cursor:pointer;transition:all .15s;user-select:none}
+.oi:hover{border-color:var(--accent);background:rgba(192,21,78,.06)}
+.oi.sel{border-color:var(--accent);background:rgba(192,21,78,.1)}
+.ol{width:30px;height:30px;flex-shrink:0;border-radius:7px;background:var(--card2);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text2);transition:all .15s}
+.oi.sel .ol{background:var(--accent);border-color:var(--accent);color:#fff}
+.ot{font-size:14px;line-height:1.5;padding-top:4px}
+.navrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.btn-nav{display:flex;align-items:center;gap:5px;background:var(--card);border:2px solid var(--border);color:var(--text);padding:11px 18px;border-radius:10px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;transition:all .15s}
+.btn-nav:hover{border-color:var(--accent);color:var(--accent2)}
+.btn-nav:disabled{opacity:.3;cursor:not-allowed;pointer-events:none}
+.btn-sub{background:linear-gradient(135deg,#22c55e,#16a34a);border-color:transparent;color:#fff;font-weight:700}
+.btn-sub:hover{background:linear-gradient(135deg,#16a34a,#15803d);border-color:transparent;color:#fff}
+.qgw{max-width:760px;margin:0 auto;padding:0 24px 32px}
+.qglbl{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.qg{display:flex;flex-wrap:wrap;gap:5px}
+.qdot{width:30px;height:30px;border-radius:7px;background:var(--card2);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;cursor:pointer;color:var(--text2);transition:all .1s}
+.qdot.ans{background:rgba(34,210,110,.12);border-color:var(--green);color:var(--green)}
+.qdot.cur{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ===== RESULTS ===== */
+#sr{display:none;min-height:100vh;padding:40px 24px}
+.rw{max-width:760px;margin:0 auto}
+.rhero{text-align:center;padding:44px 28px;background:var(--card);border:1px solid var(--border);border-radius:20px;margin-bottom:20px}
+.rstu{font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.09em;font-weight:700;margin-bottom:16px}
+.scircle{width:150px;height:150px;border-radius:50%;border:5px solid var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 22px}
+.sn{font-size:52px;font-weight:900;line-height:1}
+.sd{font-size:15px;color:var(--text2)}
+.lvl{display:inline-block;padding:7px 22px;border-radius:100px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:20px}
+.lve{background:rgba(34,210,110,.12);color:#22d26e;border:1.5px solid #22d26e}
+.lvvg{background:rgba(192,21,78,.14);color:#e9336f;border:1.5px solid #C0154E}
+.lvg{background:rgba(245,200,66,.1);color:#f5c842;border:1.5px solid #f5c842}
+.lva{background:rgba(255,140,50,.1);color:var(--orange);border:1.5px solid var(--orange)}
+.lvn{background:rgba(255,77,109,.1);color:var(--red);border:1.5px solid var(--red)}
+.rmsg{text-align:left;background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:22px;max-width:560px;margin:0 auto;font-size:14px;line-height:1.75}
+.rtitle{font-size:17px;font-weight:800;margin-bottom:12px}
+.rcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:18px}
+.ctitle{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--text2);margin-bottom:14px}
+.bgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.bst{background:var(--card2);border:1px solid var(--border);border-radius:11px;padding:15px}
+.bsv{font-size:30px;font-weight:900;line-height:1;margin-bottom:3px}
+.bsl{font-size:11px;color:var(--text2)}
+.bcmt{margin-top:14px;font-size:13px;color:var(--text2);line-height:1.6;padding:12px;background:var(--card2);border-radius:10px;border:1px solid var(--border)}
+.srow2{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sname{font-size:12px;font-weight:600;min-width:195px;color:var(--text2)}
+.sbw{flex:1;height:7px;background:var(--card2);border-radius:100px;overflow:hidden}
+.sbf{height:100%;border-radius:100px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.ssc{font-size:12px;font-weight:700;min-width:48px;text-align:right}
+.rtoggle{cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.rcon{display:none;margin-top:18px}
+.rcon.open{display:block}
+.rq{padding:14px 0;border-bottom:1px solid var(--border)}
+.rq:last-child{border-bottom:none}
+.rqn{font-size:10px;color:var(--text2);font-weight:700;text-transform:uppercase;margin-bottom:4px}
+.rqt{font-size:13px;font-weight:600;margin-bottom:8px}
+.rans{display:flex;gap:8px;font-size:12px;margin-bottom:3px}
+.albl{font-weight:700;font-size:10px;text-transform:uppercase;min-width:75px}
+.ac{color:var(--green)}.aw{color:var(--red)}.ask{color:var(--text2)}
+.rexp{margin-top:7px;font-size:12px;color:var(--text2);background:var(--card2);padding:9px 13px;border-radius:8px;border-left:3px solid var(--accent);line-height:1.65}
+
+/* ===== MODAL ===== */
+.moverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.moverlay.open{display:flex}
+.mbox{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:38px;max-width:420px;width:90%;text-align:center}
+.mtitle{font-size:21px;font-weight:800;margin-bottom:9px}
+.msub{font-size:13px;margin-bottom:26px}
+.mbtns{display:flex;gap:10px}
+.btn-cancel{flex:1;background:var(--card2);border:2px solid var(--border);color:var(--text);padding:13px;border-radius:10px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;transition:all .15s}
+.btn-cancel:hover{border-color:var(--text2)}
+.btn-confirm{flex:1;background:var(--red);border:none;color:#fff;padding:13px;border-radius:10px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .15s}
+.btn-confirm:hover{background:#e63050}
+
+/* ===== ALERT ===== */
+#alertBanner{display:none;position:fixed;top:68px;left:50%;transform:translateX(-50%);background:rgba(255,77,109,.95);color:#fff;padding:10px 22px;border-radius:100px;font-size:12px;font-weight:700;z-index:999;white-space:nowrap;animation:sd .3s ease}
+@keyframes sd{from{opacity:0;transform:translateX(-50%) translateY(-8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+@media(max-width:600px){
+  .wcard{padding:28px 18px}
+  h1{font-size:23px}
+  .snum{font-size:20px}
+  .bbadges{display:none}
+  .qtext{font-size:16px}
+  .bgrid{grid-template-columns:1fr 1fr}
+  .sname{min-width:110px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<div id="alertBanner"></div>
+
+<div class="moverlay" id="submitModal">
+  <div class="mbox">
+    <div class="mtitle">Submit Exam?</div>
+    <div class="msub" id="msub" style="color:var(--text2)"></div>
+    <div class="mbtns">
+      <button class="btn-cancel" onclick="closeModal()">Keep Going</button>
+      <button class="btn-confirm" onclick="submitExam()">Submit Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- WELCOME -->
+<div id="sw">
+  <div class="wcard">
+    <div class="tf-logo">
+      <svg viewBox="0 0 60 48" width="50" height="40" fill="none">
+        <polygon points="38,6 60,26 38,19" fill="#C0154E"/>
+        <polygon points="38,19 60,26 38,33" fill="#C0154E" opacity=".7"/>
+        <polygon points="38,6 18,22 38,19" fill="#C0154E" opacity=".88"/>
+        <polygon points="38,19 18,22 28,34" fill="#C0154E" opacity=".52"/>
+        <polygon points="38,6 46,11 38,14" fill="#C0154E"/>
+        <polygon points="16,30 25,38 16,34" fill="#C0154E" opacity=".46"/>
+        <polygon points="6,37 12,43 6,41" fill="#C0154E" opacity=".3"/>
+      </svg>
+      <div class="tf-info">
+        <div class="tf-name">TALENT FLY</div>
+        <div class="tf-tagline">Institute of Professional Studies</div>
+      </div>
+    </div>
+    <div class="abadge">Digital Marketing Exam</div>
+    <h1>Digital Marketing<br>Proficiency Test</h1>
+    <p class="wsub">Let's find out what you actually know.</p>
+    <div class="srow">
+      <div class="sbox"><div class="snum">50</div><div class="slbl">Questions</div></div>
+      <div class="sbox"><div class="snum">60</div><div class="slbl">Minutes</div></div>
+      <div class="sbox"><div class="snum">4</div><div class="slbl">Sections</div></div>
+    </div>
+    <ul class="rlist">
+      <li>50 MCQ across Marketing, Digital, SEO & Content</li>
+      <li>You have 60 minutes — use them wisely</li>
+      <li>Navigate freely between questions</li>
+      <li>Tab switches are tracked and shown in your report</li>
+      <li>Answers timed — suspiciously fast answers are flagged</li>
+      <li>Results show immediately with full breakdown</li>
+      <li>Be honest. The score tells the truth anyway.</li>
+    </ul>
+    <div class="ninput">
+      <label>Your Full Name</label>
+      <input type="text" id="sname" placeholder="Enter your name..." autocomplete="off">
+    </div>
+    <button class="btn-p" onclick="startExam()">Begin Exam &rarr;</button>
+  </div>
+</div>
+
+<!-- EXAM -->
+<div id="se">
+  <div class="ehdr">
+    <div style="display:flex;align-items:center;gap:10px">
+      <svg viewBox="0 0 60 48" width="28" height="22" fill="none">
+        <polygon points="38,6 60,26 38,19" fill="#C0154E"/>
+        <polygon points="38,19 60,26 38,33" fill="#C0154E" opacity=".7"/>
+        <polygon points="38,6 18,22 38,19" fill="#C0154E" opacity=".88"/>
+        <polygon points="38,19 18,22 28,34" fill="#C0154E" opacity=".52"/>
+        <polygon points="16,30 25,38 16,34" fill="#C0154E" opacity=".46"/>
+      </svg>
+      <div>
+        <div class="ename" id="hname"></div>
+        <div class="eprog" id="hprog">Question 1 of 50</div>
+      </div>
+    </div>
+    <div class="timer">
+      <div class="td" id="timerD">60:00</div>
+      <div class="tlbl">Remaining</div>
+    </div>
+    <div class="bbadges">
+      <div class="bb">Tabs: <span id="tabCnt">0</span></div>
+      <div class="bb">Done: <span id="ansCnt">0</span>/50</div>
+    </div>
+  </div>
+  <div class="pbar"><div class="pbarf" id="pbar" style="width:0%"></div></div>
+
+  <div class="qa">
+    <div class="secbadge" id="secbdg"></div>
+    <div class="qnum" id="qnum"></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="olist" id="olist"></div>
+    <div class="navrow">
+      <button class="btn-nav" id="btnPrev" onclick="goQ(-1)">&larr; Prev</button>
+      <button class="btn-nav btn-sub" onclick="confirmSub()">Submit Exam</button>
+      <button class="btn-nav" id="btnNext" onclick="goQ(1)">Next &rarr;</button>
+    </div>
+  </div>
+
+  <div class="qgw">
+    <div class="qglbl">Question Navigator</div>
+    <div class="qg" id="qg"></div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="sr">
+  <div class="rw">
+    <div class="rhero">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:16px">
+        <svg viewBox="0 0 60 48" width="26" height="20" fill="none">
+          <polygon points="38,6 60,26 38,19" fill="#C0154E"/>
+          <polygon points="38,19 60,26 38,33" fill="#C0154E" opacity=".7"/>
+          <polygon points="38,6 18,22 38,19" fill="#C0154E" opacity=".88"/>
+          <polygon points="38,19 18,22 28,34" fill="#C0154E" opacity=".52"/>
+          <polygon points="16,30 25,38 16,34" fill="#C0154E" opacity=".46"/>
+        </svg>
+        <span style="font-size:12px;font-weight:900;color:#1a1a2e;letter-spacing:.1em">TALENT FLY</span>
+      </div>
+      <div class="rstu" id="rstuname"></div>
+      <div class="scircle" id="scirc">
+        <div class="sn" id="rscore">0</div>
+        <div class="sd">/ 50</div>
+      </div>
+      <div class="lvl" id="rlvl"></div>
+      <div class="rmsg">
+        <div class="rtitle" id="rmsgT"></div>
+        <div id="rmsgB"></div>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="ctitle">&#128202; Behavior Report</div>
+      <div class="bgrid">
+        <div class="bst"><div class="bsv" id="btabs" style="color:var(--red)">0</div><div class="bsl">Tab Switches</div></div>
+        <div class="bst"><div class="bsv" id="btime" style="color:var(--accent2)">00:00</div><div class="bsl">Time Taken</div></div>
+        <div class="bst"><div class="bsv" id="bfast" style="color:var(--yellow)">0</div><div class="bsl">Lightning Answers (&lt;5s)</div></div>
+        <div class="bst"><div class="bsv" id="bskip" style="color:var(--text2)">0</div><div class="bsl">Skipped</div></div>
+      </div>
+      <div class="bcmt" id="bcmt"></div>
+    </div>
+
+    <div class="rcard">
+      <div class="ctitle">&#128208; Section Breakdown</div>
+      <div id="sbreak"></div>
+    </div>
+
+    <div class="rcard">
+      <div class="rtoggle" onclick="toggleRev()">
+        <div class="ctitle" style="margin:0">&#128269; Review All Questions</div>
+        <span style="font-size:18px;color:var(--text2)" id="rvarr">&#9660;</span>
+      </div>
+      <div class="rcon" id="rcon"></div>
+    </div>
+
+    <button class="btn-p" onclick="retake()" style="margin-top:4px">&#8635; Retake Exam</button>
+  </div>
+</div>
+
+<script>
+const QS=[
+  {id:1,sec:"Marketing Foundations",q:"What is the primary purpose of marketing?",opts:["To create advertisements only","To identify customer needs and satisfy them profitably","To increase product prices","To reduce the number of customers"],ans:1},
+  {id:2,sec:"Marketing Foundations",q:"What does a target audience mean?",opts:["Everyone who uses the internet","A specific group of people a business wants to reach","Only existing customers","Business competitors"],ans:1},
+  {id:3,sec:"Marketing Foundations",q:"What is a USP in marketing?",opts:["Unique Selling Proposition","Universal Sales Promotion","User Social Platform","Unique Social Product"],ans:0},
+  {id:4,sec:"Marketing Foundations",q:"Which of the following is part of the traditional 4Ps of marketing?",opts:["People, Process, Planning, Promotion","Product, Price, Place, Promotion","Product, Planning, Profit, People","Price, Profit, Publicity, Process"],ans:1},
+  {id:5,sec:"Marketing Foundations",q:"What is market segmentation?",opts:["Dividing a product into smaller pieces","Dividing a market into groups based on shared characteristics","Increasing product prices","Reducing marketing expenses"],ans:1},
+  {id:6,sec:"Marketing Foundations",q:"What does customer retention mean?",opts:["Finding new employees","Keeping existing customers engaged and loyal","Increasing website traffic","Launching a new product"],ans:1},
+  {id:7,sec:"Marketing Foundations",q:"What is a competitor analysis?",opts:["Studying competitors' strategies, strengths and weaknesses","Copying competitors' advertisements","Increasing the company's budget","Ignoring other businesses"],ans:0},
+  {id:8,sec:"Marketing Foundations",q:"What is a marketing objective?",opts:["A random marketing activity","A measurable goal that a marketing campaign aims to achieve","A product description","A social media username"],ans:1},
+  {id:9,sec:"Marketing Foundations",q:"What does the term brand awareness mean?",opts:["How much a product costs","How easily people recognize or remember a brand","How many employees a company has","How many products a company manufactures"],ans:1},
+  {id:10,sec:"Marketing Foundations",q:"Which of the following is an example of a Call to Action (CTA)?",opts:["Our company was established in 2020","We offer quality products","Shop Now","About Our Company"],ans:2},
+  {id:11,sec:"Digital Marketing Foundations",q:"What is digital marketing?",opts:["Marketing through newspapers only","Promoting products and services through digital platforms and electronic devices","Selling products only through physical shops","Printing brochures"],ans:1},
+  {id:12,sec:"Digital Marketing Foundations",q:"Which of the following is a digital marketing platform?",opts:["Newspaper","Billboard","Instagram","Radio"],ans:2},
+  {id:13,sec:"Digital Marketing Foundations",q:"What is the main difference between traditional and digital marketing?",opts:["Digital marketing cannot reach customers","Traditional marketing is always free","Digital marketing offers better targeting and measurable results","Traditional marketing only works online"],ans:2},
+  {id:14,sec:"Digital Marketing Foundations",q:"What is SEO?",opts:["Social Engagement Optimization","Search Engine Optimization","Search Email Organization","Sales Enhancement Operation"],ans:1},
+  {id:15,sec:"Digital Marketing Foundations",q:"What is PPC?",opts:["Pay Per Click","Post Per Customer","Pay Per Content","Promotion Per Campaign"],ans:0},
+  {id:16,sec:"Digital Marketing Foundations",q:"What is a lead in digital marketing?",opts:["A company employee","A person who has shown interest in a product or service","A competitor","A social media influencer"],ans:1},
+  {id:17,sec:"Digital Marketing Foundations",q:"Which platform is primarily used for professional networking?",opts:["Instagram","Snapchat","LinkedIn","Pinterest"],ans:2},
+  {id:18,sec:"Digital Marketing Foundations",q:"What is the primary purpose of Google Analytics (GA4)?",opts:["Designing posters","Tracking and analyzing website and app performance","Editing videos","Creating websites"],ans:1},
+  {id:19,sec:"Digital Marketing Foundations",q:"What are the five stages of the digital marketing funnel described in the textbook?",opts:["Planning, Posting, Editing, Sharing, Selling","Awareness, Discovery, Consideration, Conversion, Retention","Search, Click, Like, Comment, Share","Product, Price, Place, Promotion, Profit"],ans:1},
+  {id:20,sec:"Digital Marketing Foundations",q:"Which of the following is an example of conversion?",opts:["A person scrolling through Instagram","A person viewing a video","A customer completing a purchase","A person opening a website without taking action"],ans:2},
+  {id:21,sec:"Search Engine Optimization",q:"What is the primary goal of SEO?",opts:["To increase website loading time","To improve a website's visibility in organic search results","To create social media accounts","To increase paid advertisements"],ans:1},
+  {id:22,sec:"Search Engine Optimization",q:"What are the three main stages of how search engines work?",opts:["Writing, Editing, Publishing","Crawling, Indexing, Ranking","Searching, Clicking, Buying","Designing, Testing, Launching"],ans:1},
+  {id:23,sec:"Search Engine Optimization",q:"What is keyword research?",opts:["Finding popular hashtags","Identifying search terms people use in search engines","Designing website logos","Writing advertisements"],ans:1},
+  {id:24,sec:"Search Engine Optimization",q:"Which keyword is an example of a long-tail keyword?",opts:["Shoes","Marketing","Digital Marketing","Best digital marketing course in Kochi"],ans:3},
+  {id:25,sec:"Search Engine Optimization",q:"What is on-page SEO?",opts:["Optimizing elements within a website","Running paid advertisements","Sharing posts on social media","Building relationships with influencers"],ans:0},
+  {id:26,sec:"Search Engine Optimization",q:"What is a backlink?",opts:["A link from one website to another website","A website's homepage","A broken image","A social media caption"],ans:0},
+  {id:27,sec:"Search Engine Optimization",q:"What is the purpose of a meta description?",opts:["To change website colours","To provide a short description of a webpage in search results","To increase image size","To create backlinks"],ans:1},
+  {id:28,sec:"Search Engine Optimization",q:"What does alt text describe?",opts:["Website background colour","The content of an image","The website URL","The page loading speed"],ans:1},
+  {id:29,sec:"Search Engine Optimization",q:"Which of the following is a free Google SEO tool?",opts:["Google Search Console","Adobe Photoshop","Canva","Microsoft Word"],ans:0},
+  {id:30,sec:"Search Engine Optimization",q:"What is Local SEO mainly used for?",opts:["Promoting businesses to relevant local searchers","Promoting international celebrities","Creating online games","Editing website videos"],ans:0},
+  {id:31,sec:"Content & Social Media Marketing",q:"What is content marketing?",opts:["Creating and sharing valuable content to attract and engage an audience","Posting advertisements every hour","Sending random messages to customers","Selling products without promotion"],ans:0},
+  {id:32,sec:"Content & Social Media Marketing",q:"What is a content calendar?",opts:["A calendar showing public holidays only","A schedule that organizes upcoming content and publishing dates","A list of customer phone numbers","A monthly sales report"],ans:1},
+  {id:33,sec:"Content & Social Media Marketing",q:"What is a content pillar?",opts:["A random social media post","A main topic or theme around which content is created","A website hosting service","A paid advertisement"],ans:1},
+  {id:34,sec:"Content & Social Media Marketing",q:"What is the purpose of a hook in a social media video?",opts:["To end the video","To capture the viewer's attention in the opening moments","To add background music","To display the company address"],ans:1},
+  {id:35,sec:"Content & Social Media Marketing",q:"Which platform is particularly suitable for professional and B2B content?",opts:["LinkedIn","Snapchat","TikTok","Pinterest"],ans:0},
+  {id:36,sec:"Content & Social Media Marketing",q:"What is engagement on social media?",opts:["Number of employees in a company","Likes, comments, shares, saves and other interactions","Number of products sold offline","Website hosting cost"],ans:1},
+  {id:37,sec:"Content & Social Media Marketing",q:"What is the main purpose of a social media caption?",opts:["To explain, communicate and encourage interaction with a post","To increase image resolution","To change the platform algorithm","To delete comments"],ans:0},
+  {id:38,sec:"Content & Social Media Marketing",q:"Which of the following is an example of user-generated content (UGC)?",opts:["A company's official advertisement","A customer posting a review or photo of a product","A company's internal report","A competitor's website"],ans:1},
+  {id:39,sec:"Content & Social Media Marketing",q:"What is a content strategy?",opts:["Posting without planning","A planned approach to creating, publishing and managing content to achieve goals","Copying trending posts","Uploading random images"],ans:1},
+  {id:40,sec:"Content & Social Media Marketing",q:"Which metric measures the percentage of people who interacted with a post relative to its reach?",opts:["Bounce Rate","Engagement Rate","Loading Speed","Domain Authority"],ans:1},
+  {id:41,sec:"Applied Knowledge (Interview)",q:"A local restaurant wants to increase its online visibility. Which strategy would you recommend first?",opts:["Create a Google Business Profile and optimize its local presence","Print more visiting cards only","Ignore Google","Create an unrelated YouTube channel"],ans:0},
+  {id:42,sec:"Applied Knowledge (Interview)",q:"A company has 10,000 Instagram followers but very few sales. What should the social media manager investigate first?",opts:["Increase followers to 20,000 immediately","Audience relevance, engagement, content strategy and conversion journey","Change the company name","Stop posting content"],ans:1},
+  {id:43,sec:"Applied Knowledge (Interview)",q:"You are assigned to manage an Instagram account for a new clothing brand. What should you do first?",opts:["Start posting random photographs","Understand the brand, target audience, competitors and objectives","Buy followers","Copy another clothing brand's content"],ans:1},
+  {id:44,sec:"Applied Knowledge (Interview)",q:"A client wants their website to rank on Google for 'Best Digital Marketing Course in Kochi.' What should you do first?",opts:["Add the keyword 100 times to the homepage","Conduct keyword research and analyze search intent and competition","Buy random backlinks","Change the website logo"],ans:1},
+  {id:45,sec:"Applied Knowledge (Interview)",q:"Your Instagram Reel has high reach but very low engagement. What could be the reason?",opts:["The content may not be relevant or engaging to the audience","The company has too many employees","The website domain is expensive","The post has a good thumbnail"],ans:0},
+  {id:46,sec:"Applied Knowledge (Interview)",q:"A client asks you to create 30 days of social media content. Which tool or method would be most suitable?",opts:["Random posting","Content calendar with planned content pillars and formats","Posting only advertisements","Uploading the same post daily"],ans:1},
+  {id:47,sec:"Applied Knowledge (Interview)",q:"A website receives visitors but very few people submit the enquiry form. What should you investigate?",opts:["Website user experience, form design, page relevance and CTA","The company's office furniture","The number of employees","The colour of the company vehicle"],ans:0},
+  {id:48,sec:"Applied Knowledge (Interview)",q:"You discover that a competitor is ranking above your client's website on Google. What is the best approach?",opts:["Copy their complete website","Conduct competitor analysis and identify opportunities to create better content and improve SEO","Report their website without evidence","Stop SEO activities"],ans:1},
+  {id:49,sec:"Applied Knowledge (Interview)",q:"A business wants to promote a new product on Instagram. Which combination is most suitable?",opts:["Attractive creative, compelling caption, relevant audience and clear CTA","Random images without captions","Only company contact details","Posting once and never checking results"],ans:0},
+  {id:50,sec:"Applied Knowledge (Interview)",q:"During an interview: 'How would you measure the success of a digital marketing campaign?' Best answer?",opts:["By the number of posts published","By the number of followers only","By measuring results against campaign objectives using KPIs such as reach, engagement, leads, conversions and ROI","By the number of employees involved"],ans:2},
+];
+
+const EXP={1:"Marketing is about identifying what customers need and delivering it profitably — not just making ads.",2:"A target audience is a defined group most likely to buy from you. Marketing to everyone is marketing to no one.",3:"USP = Unique Selling Proposition. It's what makes your product different and better than every competitor.",4:"The classic 4Ps are Product, Price, Place, and Promotion — the core mix every marketer must know cold.",5:"Segmentation means grouping customers by shared traits so you can target them more precisely and effectively.",6:"Retention means keeping customers who already buy from you — it costs far less than constantly acquiring new ones.",7:"Competitor analysis means studying rivals' strategies, strengths and weaknesses so you can position yourself better.",8:"A marketing objective is a specific, measurable goal — 'increase website leads by 30% in 3 months', not vague aims.",9:"Brand awareness is how easily people recognize or recall your brand — the foundation of all marketing.",10:"A CTA is a direct instruction that prompts action. 'Shop Now', 'Sign Up', 'Learn More' — these drive results.",11:"Digital marketing covers all promotion through digital channels — websites, social media, email, search engines, apps.",12:"Instagram is a digital platform. Newspapers, billboards and radio are traditional/offline channels.",13:"Digital marketing's key advantage is precise targeting and real-time measurement — traditional marketing can't match that.",14:"SEO = Search Engine Optimization. It's the practice of improving your site to rank higher in unpaid search results.",15:"PPC = Pay Per Click. You only pay when someone clicks your ad — making it a performance-based model.",16:"A lead is someone who has shown interest in your offer. They're not a customer yet — but they could become one.",17:"LinkedIn is built for professional networking, B2B marketing and industry content — not casual socializing.",18:"GA4 tracks user behavior on your website and app — where visitors come from, what they do, and what converts.",19:"The five-stage digital funnel: Awareness → Discovery → Consideration → Conversion → Retention. Know all five.",20:"A conversion is when someone takes the desired action — buying, filling a form, subscribing. It's the goal.",21:"SEO's primary goal is organic (unpaid) visibility. The higher you rank, the more free traffic you get.",22:"Search engines work in three stages: Crawling (finding pages), Indexing (storing them), Ranking (ordering by relevance).",23:"Keyword research means finding the words people actually type into search engines when looking for what you offer.",24:"A long-tail keyword is a longer, specific phrase — lower competition, higher intent, and easier to rank for.",25:"On-page SEO means optimizing elements within your website — titles, headings, content, images, internal links, speed.",26:"A backlink is when another site links to yours. It signals authority to Google and helps your rankings.",27:"The meta description appears under your title in search results. A well-written one improves click-through rate significantly.",28:"Alt text describes an image's content for search engines and screen readers — it matters for both SEO and accessibility.",29:"Google Search Console is a free tool showing how your site performs in Google Search — keywords, impressions, clicks, errors.",30:"Local SEO helps businesses appear when people search with location intent — 'near me' or city-specific queries.",31:"Content marketing is about creating genuinely useful content that attracts, educates and builds trust with your audience.",32:"A content calendar maps out what you'll publish, when, and where. No calendar = inconsistent posting = poor results.",33:"A content pillar is a core topic your brand covers consistently. All your posts, reels and blogs branch from it.",34:"The hook is the first 2-3 seconds of a video. If it doesn't grab attention instantly, viewers scroll away.",35:"LinkedIn dominates B2B content, professional insights and decision-maker audiences. That's why brands choose it.",36:"Engagement = every interaction — likes, comments, shares, saves, clicks, DMs. It's how content performance is measured.",37:"A caption gives your post context, personality and direction. It includes your message and your CTA.",38:"UGC (User-Generated Content) is content created by your customers — reviews, photos, testimonials. It builds social proof.",39:"A content strategy is your blueprint — it defines goals, audience, topics, formats, channels and publishing schedule.",40:"Engagement rate = (interactions ÷ reach) × 100. It shows how relevant and compelling your content is to viewers.",41:"A Google Business Profile is step one for local visibility — it puts you on Google Maps and Search for local queries.",42:"High followers + low sales = disconnect between audience and product. Investigate audience quality and content-to-sales alignment first.",43:"Before posting anything, understand the brand, target audience, competitors and goals. Strategy always comes before content.",44:"Keyword research comes first — you need to understand what people search for, their intent, and how hard it is to rank.",45:"High reach + low engagement = the content wasn't relevant or interesting enough to make people stop and interact.",46:"A content calendar with planned pillars ensures consistency, strategic variety and alignment — not random daily guessing.",47:"Few form submissions despite traffic = UX problem. Check if the form is easy, the page is relevant, and the CTA is clear.",48:"Never copy competitors. Analyze what works for them, find their gaps, then create better content and earn rankings.",49:"A successful Instagram promotion needs: eye-catching creative + compelling caption + right target audience + clear CTA. All four.",50:"Campaign success is measured against your objectives using KPIs — reach, engagement, leads, conversions and ROI together."};
+
+let name='',cQ=0,answers=new Array(50).fill(-1),tabSw=0,fastAns=0;
+let startT=0,endT=0,timerIv=null,secs=3600,qStartT=0,shuf=[];
+
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+
+function startExam(){
+  const inp=document.getElementById('sname');
+  name=inp.value.trim();
+  if(!name){inp.style.borderColor='var(--red)';inp.placeholder='Please enter your name!';inp.focus();return}
+  shuf=shuffle([...Array(50).keys()]);
+  answers=new Array(50).fill(-1);
+  tabSw=0;fastAns=0;cQ=0;
+  startT=Date.now();secs=3600;
+  document.getElementById('sw').style.display='none';
+  document.getElementById('se').style.display='block';
+  document.getElementById('hname').textContent=name;
+  buildGrid();renderQ();startTimer();
+  document.addEventListener('visibilitychange',onVis);
+}
+
+let atT;
+function showAlert(m){
+  const el=document.getElementById('alertBanner');
+  el.textContent=m;el.style.display='block';
+  clearTimeout(atT);atT=setTimeout(()=>{el.style.display='none'},3200);
+}
+
+function onVis(){if(document.hidden){tabSw++;document.getElementById('tabCnt').textContent=tabSw;showAlert('⚠ Tab switch detected — recorded in your report.')}}
+
+function startTimer(){
+  timerIv=setInterval(()=>{
+    secs--;
+    const m=Math.floor(secs/60),s=secs%60;
+    const el=document.getElementById('timerD');
+    el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    el.className='td'+(secs<=300?' danger':secs<=900?' warn':'');
+    if(secs<=0){clearInterval(timerIv);submitExam()}
+  },1000);
+}
+
+function renderQ(){
+  const qi=shuf[cQ],q=QS[qi];
+  document.getElementById('secbdg').textContent=q.sec;
+  document.getElementById('qnum').textContent='Question '+(cQ+1)+' of 50';
+  document.getElementById('hprog').textContent='Question '+(cQ+1)+' of 50';
+  document.getElementById('qtext').textContent=q.q;
+  const L=['A','B','C','D'];
+  const ol=document.getElementById('olist');ol.innerHTML='';
+  q.opts.forEach(function(opt,i){
+    const d=document.createElement('div');
+    d.className='oi'+(answers[qi]===i?' sel':'');
+    d.innerHTML='<div class="ol">'+L[i]+'</div><div class="ot">'+opt+'</div>';
+    d.onclick=function(){pick(i)};
+    ol.appendChild(d);
+  });
+  document.getElementById('btnPrev').disabled=cQ===0;
+  document.getElementById('btnNext').disabled=cQ===49;
+  updatePbar();updateGrid();
+  qStartT=Date.now();
+}
+
+function pick(i){
+  const qi=shuf[cQ];
+  const elapsed=(Date.now()-qStartT)/1000;
+  if(elapsed<5&&answers[qi]===-1)fastAns++;
+  answers[qi]=i;
+  document.querySelectorAll('.oi').forEach(function(el,j){el.classList.toggle('sel',j===i)});
+  updateAnsCnt();updateGrid();updatePbar();
+}
+
+function updateAnsCnt(){
+  const c=answers.filter(function(a){return a!==-1}).length;
+  document.getElementById('ansCnt').textContent=c;
+  return c;
+}
+
+function updatePbar(){
+  const c=answers.filter(function(a){return a!==-1}).length;
+  document.getElementById('pbar').style.width=(c/50*100)+'%';
+}
+
+function goQ(d){
+  const nq=cQ+d;
+  if(nq>=0&&nq<50){cQ=nq;renderQ()}
+}
+
+function buildGrid(){
+  const g=document.getElementById('qg');g.innerHTML='';
+  for(let i=0;i<50;i++){
+    const d=document.createElement('div');
+    d.className='qdot';d.id='qd'+i;d.textContent=i+1;
+    d.onclick=function(){cQ=i;renderQ()};
+    g.appendChild(d);
+  }
+}
+
+function updateGrid(){
+  for(let i=0;i<50;i++){
+    const d=document.getElementById('qd'+i);if(!d)continue;
+    d.className='qdot'+(answers[shuf[i]]!==-1?' ans':'')+(i===cQ?' cur':'');
+  }
+}
+
+function confirmSub(){
+  const ans=updateAnsCnt(),sk=50-ans;
+  const sub=document.getElementById('msub');
+  if(sk>0){sub.textContent='You answered '+ans+'/50. '+sk+' question'+(sk>1?'s are':' is')+' still unanswered. Submit anyway?';sub.style.color='var(--yellow)'}
+  else{sub.textContent='All 50 answered. Ready to submit and see your result?';sub.style.color='var(--green)'}
+  document.getElementById('submitModal').classList.add('open');
+}
+
+function closeModal(){document.getElementById('submitModal').classList.remove('open')}
+
+function submitExam(){
+  clearInterval(timerIv);endT=Date.now();
+  document.removeEventListener('visibilitychange',onVis);
+  closeModal();
+  document.getElementById('se').style.display='none';
+  document.getElementById('sr').style.display='block';
+  buildResults();
+}
+
+function buildResults(){
+  let score=0;
+  answers.forEach(function(a,i){if(a===QS[i].ans)score++});
+  const skipped=answers.filter(function(a){return a===-1}).length;
+  const tSec=Math.floor((endT-startT)/1000);
+  const mm=String(Math.floor(tSec/60)).padStart(2,'0'),ss=String(tSec%60).padStart(2,'0');
+
+  document.getElementById('rstuname').textContent=name.toUpperCase();
+  document.getElementById('rscore').textContent=score;
+
+  const circ=document.getElementById('scirc'),sn=document.getElementById('rscore');
+  let lc,lt,rt,rb;
+
+  if(score>=45){
+    circ.style.borderColor='#22d26e';sn.style.color='#22d26e';
+    lc='lve';lt='🏆 Excellent';
+    rt=score+'/50 — You Actually Know Your Stuff.';
+    rb='And that\'s not a small thing. Most people sit through a course nodding along, pretending to understand, then disappear when it gets real. You didn\'t.<br><br>The industry is full of people who talk about digital marketing. You\'re becoming someone who understands it. Keep this standard in every campaign, every brief, every strategy you touch. The gap between you and the best is consistent execution. You have the knowledge. Now go apply it relentlessly.';
+  }else if(score>=38){
+    circ.style.borderColor='#C0154E';sn.style.color='#e9336f';
+    lc='lvvg';lt='✨ Very Good';
+    rt=score+'/50 — Good. But "Good" Won\'t Get You Hired.';
+    rb='You clearly understand this field. The foundation is there. But there are gaps — maybe a few chapters you skimmed, topics you thought you got but didn\'t fully absorb.<br><br>In digital marketing, the difference between someone who gets the job and someone who doesn\'t isn\'t talent — it\'s precision. Those questions you missed? They could be the exact questions in a client meeting or an interview. Close those gaps. You are close to excellent. Don\'t settle for almost.';
+  }else if(score>=30){
+    circ.style.borderColor='#f5c842';sn.style.color='#f5c842';
+    lc='lvg';lt='📊 Average';
+    rt=score+'/50 — You\'re Right in the Middle. That\'s a Problem.';
+    rb='The middle is the most dangerous place in marketing. You\'re not struggling enough to feel urgency, and not strong enough to stand out. That\'s exactly how careers stay stuck for years.<br><br>Some sections clicked. Others clearly didn\'t. The good news? You have the material, the trainer, and this result showing exactly where you fell short. The question is: will you do something about it — or will you wait until a client, a job interview, or a live campaign humbles you in a far less forgiving way?<br><br>Your call.';
+  }else if(score>=20){
+    circ.style.borderColor='var(--orange)';sn.style.color='var(--orange)';
+    lc='lva';lt='⚠ Needs Practice';
+    rt=score+'/50 — We Need to Have a Conversation.';
+    rb='You walked into this exam with some level of confidence. The score has entered the chat.<br><br>This isn\'t about intelligence. It\'s about where your attention was during the course. Some questions you got wrong are fundamentals — not hard topics, fundamentals. That means something needs to change, starting with how seriously you\'re taking this.<br><br>Digital marketing isn\'t a vibe. It\'s a skill. Skills require deliberate effort. This exam is your diagnosis. The question now isn\'t "why did I score this?" — it\'s "what exactly am I going to do differently starting today?" Go back through the sections you missed. For real this time.';
+  }else{
+    circ.style.borderColor='var(--red)';sn.style.color='var(--red)';
+    lc='lvn';lt='🔴 Back to Basics';
+    rt=score+'/50 — This Is Your Wake-Up Call.';
+    rb='We\'re not going to dress this up. Something broke down between what was taught and what you retained. And that\'s something you need to sit with.<br><br>You have the right course, the right material, and a trainer who cares about your outcome. What\'s missing is your full commitment. Not attendance — commitment. The kind where you actually understand what you\'re studying, not just go through the motions.<br><br>This score isn\'t a judgment. It\'s a starting line. Some of the best people in this industry bombed their first real test. What separated them wasn\'t talent — it was what they did the day after they failed.<br><br>Today is that day. Use it.';
+  }
+
+  document.getElementById('rlvl').className='lvl '+lc;
+  document.getElementById('rlvl').textContent=lt;
+  document.getElementById('rmsgT').textContent=rt;
+  document.getElementById('rmsgB').innerHTML=rb;
+
+  document.getElementById('btabs').textContent=tabSw;
+  document.getElementById('btime').textContent=mm+':'+ss;
+  document.getElementById('bfast').textContent=fastAns;
+  document.getElementById('bskip').textContent=skipped;
+
+  let bc='';
+  if(tabSw===0&&fastAns<3)bc=name+' completed the exam with no tab switches and answered at a measured pace. This shows genuine engagement with the material.';
+  else if(tabSw>3)bc=name+' switched tabs '+tabSw+' times during the exam. Whether that was distraction or something else — the score tells its own story.';
+  else if(fastAns>=10)bc=name+' answered '+fastAns+' questions in under 5 seconds. Either genuinely quick — or some were guesses. The score reflects which.';
+  else{
+    const pts=[];
+    if(tabSw>0)pts.push(tabSw+' tab switch'+(tabSw>1?'es were':' was')+' recorded');
+    if(fastAns>0)pts.push(fastAns+' very fast answer'+(fastAns>1?'s were':' was')+' logged');
+    bc=pts.length?pts.join('. ')+'.':'Exam completed. Behavior appeared normal throughout.';
+  }
+  document.getElementById('bcmt').textContent=bc;
+
+  const secs2={};
+  QS.forEach(function(q,i){
+    if(!secs2[q.sec])secs2[q.sec]={tot:0,cor:0};
+    secs2[q.sec].tot++;
+    if(answers[i]===q.ans)secs2[q.sec].cor++;
+  });
+  const scol={'Marketing Foundations':'#C0154E','Digital Marketing Foundations':'#15a050','Search Engine Optimization':'#b8860b','Content & Social Media Marketing':'#c05200','Applied Knowledge (Interview)':'#cc1a30'};
+  const sb=document.getElementById('sbreak');sb.innerHTML='';
+  Object.entries(secs2).forEach(function(entry){
+    const nm=entry[0],d=entry[1];
+    const p=Math.round(d.cor/d.tot*100),c=scol[nm]||'var(--accent)';
+    sb.innerHTML+='<div class="srow2"><div class="sname">'+nm+'</div><div class="sbw"><div class="sbf" style="width:'+p+'%;background:'+c+'"></div></div><div class="ssc" style="color:'+c+'">'+d.cor+'/'+d.tot+'</div></div>';
+  });
+
+  const L=['A','B','C','D'],rc=document.getElementById('rcon');rc.innerHTML='';
+  QS.forEach(function(q,i){
+    const ua=answers[i],ok=ua===q.ans,sk=ua===-1;
+    rc.innerHTML+='<div class="rq"><div class="rqn">Q'+(i+1)+' · '+q.sec+'</div><div class="rqt">'+q.q+'</div><div class="rans"><span class="albl ac">✓ Correct:</span><span>'+L[q.ans]+'. '+q.opts[q.ans]+'</span></div>'+(sk?'<div class="rans"><span class="albl ask">— Skipped</span></div>':'<div class="rans"><span class="albl '+(ok?'ac':'aw')+'">'+(ok?'✓ Yours:':'✗ Yours:')+'</span><span style="color:'+(ok?'var(--green)':'var(--red)')+'">'+L[ua]+'. '+q.opts[ua]+'</span></div>')+(EXP[i+1]?'<div class="rexp">💡 '+EXP[i+1]+'</div>':'')+'</div>';
+  });
+}
+
+function toggleRev(){
+  const c=document.getElementById('rcon');
+  c.classList.toggle('open');
+  document.getElementById('rvarr').textContent=c.classList.contains('open')?'▲':'▼';
+}
+
+function retake(){
+  document.getElementById('sr').style.display='none';
+  document.getElementById('sw').style.display='flex';
+  document.getElementById('sname').value='';
+}
+</script>
+</body>
+</html>
