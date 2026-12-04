@@ -276,6 +276,7 @@ h1{font-size:30px;font-weight:900;line-height:1.2;margin-bottom:8px}
     </div>
 
     <button class="btn-p" onclick="retake()" style="margin-top:4px">&#8635; Retake Exam</button>
+    <div id="saveStatus" style="text-align:center;font-size:11px;color:var(--green);margin-top:10px;min-height:16px"></div>
   </div>
 </div>
 
@@ -335,6 +336,7 @@ const QS=[
 
 const EXP={1:"Marketing is about identifying what customers need and delivering it profitably — not just making ads.",2:"A target audience is a defined group most likely to buy from you. Marketing to everyone is marketing to no one.",3:"USP = Unique Selling Proposition. It's what makes your product different and better than every competitor.",4:"The classic 4Ps are Product, Price, Place, and Promotion — the core mix every marketer must know cold.",5:"Segmentation means grouping customers by shared traits so you can target them more precisely and effectively.",6:"Retention means keeping customers who already buy from you — it costs far less than constantly acquiring new ones.",7:"Competitor analysis means studying rivals' strategies, strengths and weaknesses so you can position yourself better.",8:"A marketing objective is a specific, measurable goal — 'increase website leads by 30% in 3 months', not vague aims.",9:"Brand awareness is how easily people recognize or recall your brand — the foundation of all marketing.",10:"A CTA is a direct instruction that prompts action. 'Shop Now', 'Sign Up', 'Learn More' — these drive results.",11:"Digital marketing covers all promotion through digital channels — websites, social media, email, search engines, apps.",12:"Instagram is a digital platform. Newspapers, billboards and radio are traditional/offline channels.",13:"Digital marketing's key advantage is precise targeting and real-time measurement — traditional marketing can't match that.",14:"SEO = Search Engine Optimization. It's the practice of improving your site to rank higher in unpaid search results.",15:"PPC = Pay Per Click. You only pay when someone clicks your ad — making it a performance-based model.",16:"A lead is someone who has shown interest in your offer. They're not a customer yet — but they could become one.",17:"LinkedIn is built for professional networking, B2B marketing and industry content — not casual socializing.",18:"GA4 tracks user behavior on your website and app — where visitors come from, what they do, and what converts.",19:"The five-stage digital funnel: Awareness → Discovery → Consideration → Conversion → Retention. Know all five.",20:"A conversion is when someone takes the desired action — buying, filling a form, subscribing. It's the goal.",21:"SEO's primary goal is organic (unpaid) visibility. The higher you rank, the more free traffic you get.",22:"Search engines work in three stages: Crawling (finding pages), Indexing (storing them), Ranking (ordering by relevance).",23:"Keyword research means finding the words people actually type into search engines when looking for what you offer.",24:"A long-tail keyword is a longer, specific phrase — lower competition, higher intent, and easier to rank for.",25:"On-page SEO means optimizing elements within your website — titles, headings, content, images, internal links, speed.",26:"A backlink is when another site links to yours. It signals authority to Google and helps your rankings.",27:"The meta description appears under your title in search results. A well-written one improves click-through rate significantly.",28:"Alt text describes an image's content for search engines and screen readers — it matters for both SEO and accessibility.",29:"Google Search Console is a free tool showing how your site performs in Google Search — keywords, impressions, clicks, errors.",30:"Local SEO helps businesses appear when people search with location intent — 'near me' or city-specific queries.",31:"Content marketing is about creating genuinely useful content that attracts, educates and builds trust with your audience.",32:"A content calendar maps out what you'll publish, when, and where. No calendar = inconsistent posting = poor results.",33:"A content pillar is a core topic your brand covers consistently. All your posts, reels and blogs branch from it.",34:"The hook is the first 2-3 seconds of a video. If it doesn't grab attention instantly, viewers scroll away.",35:"LinkedIn dominates B2B content, professional insights and decision-maker audiences. That's why brands choose it.",36:"Engagement = every interaction — likes, comments, shares, saves, clicks, DMs. It's how content performance is measured.",37:"A caption gives your post context, personality and direction. It includes your message and your CTA.",38:"UGC (User-Generated Content) is content created by your customers — reviews, photos, testimonials. It builds social proof.",39:"A content strategy is your blueprint — it defines goals, audience, topics, formats, channels and publishing schedule.",40:"Engagement rate = (interactions ÷ reach) × 100. It shows how relevant and compelling your content is to viewers.",41:"A Google Business Profile is step one for local visibility — it puts you on Google Maps and Search for local queries.",42:"High followers + low sales = disconnect between audience and product. Investigate audience quality and content-to-sales alignment first.",43:"Before posting anything, understand the brand, target audience, competitors and goals. Strategy always comes before content.",44:"Keyword research comes first — you need to understand what people search for, their intent, and how hard it is to rank.",45:"High reach + low engagement = the content wasn't relevant or interesting enough to make people stop and interact.",46:"A content calendar with planned pillars ensures consistency, strategic variety and alignment — not random daily guessing.",47:"Few form submissions despite traffic = UX problem. Check if the form is easy, the page is relevant, and the CTA is clear.",48:"Never copy competitors. Analyze what works for them, find their gaps, then create better content and earn rankings.",49:"A successful Instagram promotion needs: eye-catching creative + compelling caption + right target audience + clear CTA. All four.",50:"Campaign success is measured against your objectives using KPIs — reach, engagement, leads, conversions and ROI together."};
 
+const SHEETS_URL='YOUR_APPS_SCRIPT_URL_HERE';
 let name='',cQ=0,answers=new Array(50).fill(-1),tabSw=0,fastAns=0;
 let startT=0,endT=0,timerIv=null,secs=3600,qStartT=0,shuf=[];
 
@@ -525,6 +527,7 @@ function buildResults(){
     secs2[q.sec].tot++;
     if(answers[i]===q.ans)secs2[q.sec].cor++;
   });
+  saveToSheets({name:name,score:score,grade:lt,sections:secs2,timeTaken:mm+':'+ss,tabSwitches:tabSw,fastAnswers:fastAns,skipped:skipped});
   const scol={'Marketing Foundations':'#C0154E','Digital Marketing Foundations':'#15a050','Search Engine Optimization':'#b8860b','Content & Social Media Marketing':'#c05200','Applied Knowledge (Interview)':'#cc1a30'};
   const sb=document.getElementById('sbreak');sb.innerHTML='';
   Object.entries(secs2).forEach(function(entry){
@@ -544,6 +547,32 @@ function toggleRev(){
   const c=document.getElementById('rcon');
   c.classList.toggle('open');
   document.getElementById('rvarr').textContent=c.classList.contains('open')?'▲':'▼';
+}
+
+function saveToSheets(d){
+  const el=document.getElementById('saveStatus');
+  if(!SHEETS_URL||SHEETS_URL==='YOUR_APPS_SCRIPT_URL_HERE'){if(el)el.textContent='';return;}
+  if(el)el.textContent='Saving result…';
+  const sec=d.sections;
+  const fmt=function(k){return sec[k]?sec[k].cor+'/'+sec[k].tot:'0/10'};
+  fetch(SHEETS_URL,{
+    method:'POST',
+    mode:'no-cors',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      name:d.name,score:d.score,grade:d.grade,
+      sections:{
+        'Marketing Foundations':fmt('Marketing Foundations'),
+        'Digital Marketing Foundations':fmt('Digital Marketing Foundations'),
+        'Search Engine Optimization':fmt('Search Engine Optimization'),
+        'Content & Social Media Marketing':fmt('Content & Social Media Marketing'),
+        'Applied Knowledge (Interview)':fmt('Applied Knowledge (Interview)')
+      },
+      timeTaken:d.timeTaken,tabSwitches:d.tabSwitches,
+      fastAnswers:d.fastAnswers,skipped:d.skipped
+    })
+  }).then(function(){if(el)el.textContent='✓ Result saved to records';})
+    .catch(function(){if(el)el.textContent='';});
 }
 
 function retake(){
